@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Sketch Your Love</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#ff2d55"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{--bg:#fff5f7;--card:rgba(255,255,255,.72);--tx:#1d1d1f;--sub:#6e6e73;--ac:#ff2d55;--line:rgba(0,0,0,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#120a0d;--card:rgba(44,30,35,.72);--tx:#f5f5f7;--sub:#a1a1a6;--line:rgba(255,255,255,.12)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Segoe UI",sans-serif}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:auto}
+.screen.on{display:flex;animation:in .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.glass{background:var(--card);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--line);border-radius:26px}
+#home{background:radial-gradient(900px 500px at 50% -10%,#ff9fb4 0,transparent 60%),radial-gradient(600px 400px at 100% 40%,#ffd6e0 0,transparent 60%),var(--bg);padding:0 22px}
+.hero{text-align:center;padding:9vh 0 24px}
+.heart{width:84px;height:84px;border-radius:20px;box-shadow:0 14px 34px rgba(255,45,85,.4);animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.07)}}
+h1{font-size:clamp(34px,10vw,52px);letter-spacing:-.03em;margin:18px 0 6px;font-weight:800;line-height:1.05}
+h1 span{background:linear-gradient(90deg,#ff2d55,#ff7aa2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--sub);max-width:340px;margin:0 auto}
+.btn{appearance:none;border:0;font:inherit;font-weight:600;border-radius:16px;padding:15px 20px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:transform .15s,opacity .2s;color:var(--tx);background:var(--card);border:1px solid var(--line)}
+.btn:active{transform:scale(.96);opacity:.85}
+.btn.p{background:linear-gradient(135deg,#ff5e7e,#ff2d55);color:#fff;border:0;box-shadow:0 10px 24px rgba(255,45,85,.35)}
+.stack{display:grid;gap:12px;max-width:420px;width:100%;margin:22px auto 0}
+.steps{display:grid;gap:10px;max-width:420px;margin:26px auto;width:100%}
+.step{padding:14px 16px;display:flex;gap:14px;align-items:center;font-size:15px}
+.step b{width:32px;height:32px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;flex:none}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.top h2{margin:0;font-size:17px}
+.paper{margin:0 16px;background:#fff;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.15);flex:1;min-height:200px;display:grid;place-items:center;overflow:hidden;padding:8px}
+#pv{max-width:100%;max-height:100%;object-fit:contain}
+.panel{margin:14px 16px 16px;padding:16px;display:grid;gap:12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--line);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;font:inherit;font-weight:600;padding:8px;border-radius:10px;color:var(--tx)}
+.seg button.on{background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.15);color:var(--ac)}
+label{display:grid;grid-template-columns:90px 1fr;align-items:center;font-size:14px;color:var(--sub)}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#cam{background:#000;color:#fff}#cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shut{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 28px);left:50%;transform:translateX(-50%);width:78px;height:78px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.25)}
+.shut:active{background:#fff}
+.cb{position:absolute;top:calc(env(safe-area-inset-top) + 14px);padding:10px 16px;border-radius:99px;border:0;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(12px);font:600 15px inherit}
+#tr{background:#fff;touch-action:none;overflow:hidden;padding:0}#tr.dk{background:#000}
+#tv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+#tw{position:absolute;left:50%;top:50%;transform-origin:center}
+#tw canvas{display:block}
+#grid{position:absolute;inset:0;pointer-events:none;display:none;background-image:linear-gradient(rgba(255,45,85,.45) 1px,transparent 1px),linear-gradient(90deg,rgba(255,45,85,.45) 1px,transparent 1px);background-size:12.5vmin 12.5vmin}
+.bar{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);padding:12px;display:grid;gap:10px;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s;color:var(--tx);background:rgba(250,250,252,.8)}
+@media(prefers-color-scheme:dark){.bar{background:rgba(40,30,34,.8)}}
+.bar.hide{transform:translateY(140%);opacity:0;pointer-events:none}
+.tb{display:flex;gap:6px;justify-content:space-between}
+.tb button{flex:1;border:0;border-radius:12px;padding:10px 2px;font:600 12px inherit;background:var(--line);color:var(--tx)}
+.tb button.on{background:var(--ac);color:#fff}
+.toast{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;z-index:9;display:none;max-width:90%;text-align:center}
+</style></head><body>
+
+<section id="home" class="screen on">
+ <div class="hero"><img class="heart" src="icon.svg" alt="">
+  <h1>Sketch <span>Your Love</span></h1>
+  <p class="sub">Kisi bhi photo ko khoobsurat lines mein badlo, phir kagaz par trace karo.</p>
+  <div class="stack"><button class="btn p" id="bCam">Take a Photo</button><button class="btn" id="bUp">Upload from Gallery</button></div></div>
+ <div class="steps">
+  <div class="glass step"><b>1</b>Photo lo ya upload karo</div>
+  <div class="glass step"><b>2</b>Lines ki detail apne hisaab se set karo</div>
+  <div class="glass step"><b>3</b>Phone ko glass par rakho, upar kagaz, aur trace karo</div>
+ </div>
+ <p class="sub" style="text-align:center;font-size:13px;margin:0 auto 20px">Aap ki photo kahin upload nahi hoti. Sab kuch aap ke phone mein hota hai.</p>
+ <input type="file" id="file" accept="image/*" hidden>
+</section>
+
+<section id="editor" class="screen">
+ <div class="top"><button class="btn" id="eBack" style="padding:8px 14px">Back</button><h2>Your Sketch</h2><button class="btn" id="eSave" style="padding:8px 14px">Save</button></div>
+ <div class="paper"><canvas id="pv"></canvas></div>
+ <div class="glass panel">
+  <div class="seg" id="seg"><button data-m="pencil" class="on">Pencil</button><button data-m="outline">Outline</button><button data-m="ink">Bold Ink</button></div>
+  <label>Detail<input type="range" id="sD" min="0" max="100" value="55"></label>
+  <label>Smooth<input type="range" id="sS" min="0" max="6" value="2"></label>
+  <label>Thickness<input type="range" id="sT" min="0" max="3" value="0"></label>
+  <div class="row"><button class="btn" id="cmp">Hold to Compare</button><button class="btn p" id="eGo">Start Tracing</button></div>
+ </div>
+</section>
+
+<section id="cam" class="screen" style="padding:0"><video id="cv" playsinline muted autoplay></video>
+ <button class="cb" id="cX" style="left:14px">Cancel</button><button class="cb" id="cF" style="right:14px">Flip</button><button class="shut" id="shut" aria-label="Capture"></button></section>
+
+<section id="tr" class="screen"><video id="tv" playsinline muted autoplay></video>
+ <div id="tw"><canvas id="tc"></canvas></div><div id="grid"></div>
+ <div class="glass bar" id="bar">
+  <div class="tb"><button id="tBack">Back</button><button id="tLock">Lock</button><button id="tInv">Invert</button><button id="tFlip">Flip</button><button id="tGrid">Grid</button><button id="tCam">Cam</button><button id="tCol">Color</button><button id="tRst">Reset</button></div>
+  <label style="grid-template-columns:70px 1fr">Opacity<input type="range" id="tOp" min="10" max="100" value="100"></label>
+ </div></section>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),toast=(m)=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3000)};
+const src=document.createElement('canvas'),P={detail:55,smooth:2,thick:0};let mode='pencil',V=null,W=0,H=0,pend=0,stream=null,facing='environment';
+const show=id=>{document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id));if(navigator.vibrate)navigator.vibrate(8)};
+/* ---------- input ---------- */
+$('#bUp').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;let b;try{b=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(_){b=await new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=URL.createObjectURL(f)})}load(b,b.width,b.height);e.target.value=''};
+function load(img,w,h){const k=Math.min(1,1000/Math.max(w,h));src.width=W=Math.round(w*k);src.height=H=Math.round(h*k);src.getContext('2d').drawImage(img,0,0,W,H);show('editor');render()}
+async function startCam(v){stopCam();try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1920}},audio:false});v.srcObject=stream;await v.play();return true}catch(e){toast('Camera access nahi mili. Browser settings mein permission allow karein.');return false}}
+function stopCam(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null}
+$('#bCam').onclick=async()=>{show('cam');if(!await startCam($('#cv')))show('home')};
+$('#cX').onclick=()=>{stopCam();show('home')};
+$('#cF').onclick=()=>{facing=facing==='environment'?'user':'environment';startCam($('#cv'))};
+$('#shut').onclick=()=>{const v=$('#cv');if(!v.videoWidth)return;load(v,v.videoWidth,v.videoHeight);stopCam()};
+/* ---------- sketch engine ---------- */
+function pass(a,w,h,r,hz){const o=new Float32Array(a.length),n=hz?w:h,m=hz?h:w,st=hz?1:w,ls=hz?w:1;for(let j=0;j<m;j++){const b=j*ls;let s=0;for(let i=-r;i<=r;i++)s+=a[b+Math.min(n-1,Math.max(0,i))*st];for(let i=0;i<n;i++){o[b+i*st]=s/(2*r+1);s+=a[b+Math.min(n-1,i+r+1)*st]-a[b+Math.max(0,i-r)*st]}}return o}
+function blur(a,r){r=Math.round(r);if(r<1)return a;for(let p=0;p<2;p++){a=pass(a,W,H,r,true);a=pass(a,W,H,r,false)}return a}
+function compute(){const d=src.getContext('2d').getImageData(0,0,W,H).data,n=W*H,g=new Float32Array(n);
+ for(let i=0;i<n;i++)g[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];
+ let v=new Float32Array(n);
+ if(mode==='pencil'){const inv=g.map(x=>255-x),bl=blur(inv,4+P.smooth*2),e=.8+P.detail/40;for(let i=0;i<n;i++)v[i]=255*Math.pow(Math.min(255,g[i]*255/(256-bl[i]))/255,e)}
+ else{const b=blur(g,P.smooth),t=140-P.detail*1.2;v.fill(255);for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x,gx=b[i-W+1]+2*b[i+1]+b[i+W+1]-b[i-W-1]-2*b[i-1]-b[i+W-1],gy=b[i+W-1]+2*b[i+W]+b[i+W+1]-b[i-W-1]-2*b[i-W]-b[i-W+1],m=Math.hypot(gx,gy)/4;v[i]=255-(mode==='ink'?(m>t?255:0):Math.min(255,Math.max(0,(m-t)*3)))}}
+ for(let k=0;k<P.thick;k++){const o=v.slice();for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;o[i]=Math.min(v[i],v[i-1],v[i+1],v[i-W],v[i+W])}v=o}
+ V=v}
+function paint(cv,hex){cv.width=W;cv.height=H;const c=cv.getContext('2d'),im=c.createImageData(W,H),r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);for(let i=0;i<W*H;i++){im.data[i*4]=r;im.data[i*4+1]=g;im.data[i*4+2]=b;im.data[i*4+3]=255-V[i]}c.putImageData(im,0,0)}
+function render(){cancelAnimationFrame(pend);pend=requestAnimationFrame(()=>{compute();paint($('#pv'),'#000000')})}
+$('#seg').onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;[...$('#seg').children].forEach(b=>b.classList.toggle('on',b===e.target));render()};
+[['sD','detail'],['sS','smooth'],['sT','thick']].forEach(([id,k])=>$('#'+id).oninput=e=>{P[k]=+e.target.value;render()});
+const cmp=$('#cmp'),pv=$('#pv');
+cmp.onpointerdown=()=>{pv.width=W;pv.height=H;pv.getContext('2d').drawImage(src,0,0)};cmp.onpointerup=cmp.onpointercancel=cmp.onpointerleave=()=>paint(pv,'#000000');
+$('#eBack').onclick=()=>show('home');
+$('#eSave').onclick=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);paint(pv,'#000000');x.drawImage(pv,0,0);c.toBlob(async b=>{const f=new File([b],'sketch-your-love.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(_){}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()})};
+/* ---------- tracing ---------- */
+const T={x:0,y:0,s:1,r:0,f:1},tr=$('#tr'),tw=$('#tw'),bar=$('#bar'),ptr=new Map(),cols=['#000000','#e11d48','#2563eb'];let locked=false,inv=false,ci=0,camOn=false,wl=null,tap=null;
+const apply=()=>tw.style.transform=`translate(-50%,-50%) translate(${T.x}px,${T.y}px) rotate(${T.r}rad) scale(${T.s*T.f},${T.s})`;
+const col=()=>inv&&!camOn?'#ffffff':cols[ci];
+function reset(){const k=Math.min(innerWidth/W,innerHeight*.85/H),c=$('#tc');c.style.width=W*k+'px';c.style.height=H*k+'px';Object.assign(T,{x:0,y:0,s:1,r:0});apply()}
+$('#eGo').onclick=async()=>{show('tr');paint($('#tc'),col());reset();bar.classList.remove('hide');try{wl=await navigator.wakeLock.request('screen')}catch(_){}toast('Screen brightness full kar dein')};
+$('#tBack').onclick=()=>{stopCam();camOn=false;$('#tv').style.display='none';$('#tCam').classList.remove('on');if(wl)wl.release();show('editor')};
+const tg=(id,on)=>$(id).classList.toggle('on',on);
+$('#tLock').onclick=()=>{locked=!locked;tg('#tLock',locked)};
+$('#tInv').onclick=()=>{inv=!inv;tr.classList.toggle('dk',inv&&!camOn);tg('#tInv',inv);paint($('#tc'),col())};
+$('#tFlip').onclick=()=>{T.f*=-1;apply();tg('#tFlip',T.f<0)};
+$('#tGrid').onclick=e=>{const g=$('#grid');g.style.display=g.style.display==='block'?'none':'block';tg('#tGrid',g.style.display==='block')};
+$('#tCol').onclick=()=>{ci=(ci+1)%3;paint($('#tc'),col())};
+$('#tRst').onclick=reset;
+$('#tOp').oninput=e=>tw.style.opacity=e.target.value/100;
+$('#tCam').onclick=async()=>{camOn=!camOn;if(camOn){camOn=await startCam($('#tv'))}else stopCam();$('#tv').style.display=camOn?'block':'none';tr.classList.toggle('dk',inv&&!camOn);tg('#tCam',camOn);paint($('#tc'),col())};
+tr.addEventListener('pointerdown',e=>{if(e.target.closest('.bar'))return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});tap={t:Date.now(),x:e.clientX,y:e.clientY};tr.setPointerCapture(e.pointerId)});
+tr.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const pv=[...ptr.values()].map(p=>({...p}));ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});const cu=[...ptr.values()];if(locked)return;
+ if(cu.length===1){T.x+=cu[0].x-pv[0].x;T.y+=cu[0].y-pv[0].y}
+ else if(cu.length>=2){const f=a=>({d:Math.hypot(a[1].x-a[0].x,a[1].y-a[0].y)||1,a:Math.atan2(a[1].y-a[0].y,a[1].x-a[0].x),x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2}),p=f(pv),n=f(cu);T.s=Math.min(8,Math.max(.1,T.s*n.d/p.d));T.r+=(n.a-p.a)*T.f;T.x+=n.x-p.x;T.y+=n.y-p.y}
+ apply()});
+const up=e=>{if(ptr.size===1&&tap&&Date.now()-tap.t<300&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<8)bar.classList.toggle('hide');ptr.delete(e.pointerId)};
+tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',e=>ptr.delete(e.pointerId));
+tr.addEventListener('wheel',e=>{if(locked)return;T.s=Math.min(8,Math.max(.1,T.s*(e.deltaY<0?1.08:.92)));apply()},{passive:true});
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&$('#tr').classList.contains('on')){try{wl=await navigator.wakeLock.request('screen')}catch(_){}}});
+document.addEventListener('gesturestart',e=>e.preventDefault());
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
